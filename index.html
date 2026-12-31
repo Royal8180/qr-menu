@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Üç Nar menyusu</title>
+<meta name="claude:search" content="A sample restaurant QR menu for an invented cafe. A guest browses illustrated dishes in Azerbaijani, Russian or English, fills a cart, sends the order from the table, calls the waiter or asks for the bill. A kitchen screen receives orders, moves them along, edits prices and marks dishes sold out. Pomegranate red look; also a digital menu or table ordering demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif+Display:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c070c);--ink:light-dark(#2b0a12,#fdeef0);--soft:light-dark(#76505a,#d3a9b2);--line:light-dark(#efdde1,#43202a);--card:light-dark(#fbeff1,#2c1018);--red:#b9122d;--redtext:light-dark(#b9122d,#ff8d9f);--wine:#4d0818;--gold:#ffc93c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Noto Serif Display",Georgia,serif;line-height:1.05}
+button{font:inherit;font-weight:600;line-height:1.2;color:inherit;border:0;background:none;min-height:44px;padding:0 16px;border-radius:12px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.demo{background:var(--wine);color:#fff;display:flex;align-items:center;gap:6px;padding:4px 16px;font-size:14px}
+.demo p{flex:1;opacity:.85}
+.demo button{font-size:14px;padding:0 12px}
+.demo [aria-pressed=true]{background:#fff;color:var(--wine)}
+.hero{position:relative;overflow:hidden;background:var(--red);color:#fff;padding:16px 20px 22px;min-height:310px;display:flex;flex-direction:column}
+.hero>svg{position:absolute;right:-150px;top:34px;width:340px;height:340px}
+.langs{position:relative;display:flex;gap:2px;margin-left:-10px}
+.langs button{padding:0 10px;min-width:44px;font-size:15px}
+.langs [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.hero h1{position:relative;font-size:52px;margin-top:22px}
+.hero .table{position:relative;font-size:18px;margin-top:8px}
+.acts{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:28px}
+.acts button{background:#fff;color:var(--wine)}
+.acts button+button{background:var(--wine);color:#fff}
+.tabs{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;overflow-x:auto;padding:6px 8px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs button{flex:none;padding:0 12px;color:var(--soft)}
+.tabs [aria-current=true]{color:#fff;background:var(--red)}
+.track{margin:18px 20px 0;background:var(--card);border-radius:16px;padding:16px}
+.track ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0;margin:12px 0 0;font-size:14px}
+.track li{border-top:5px solid var(--line);padding-top:6px;color:var(--soft)}
+.track li.on{border-color:var(--red);color:var(--ink);font-weight:600}
+section.cat{padding:26px 20px 0;scroll-margin-top:58px}
+section.cat h2{font-size:32px;margin-bottom:6px}
+.dish{display:grid;grid-template-columns:108px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dish>svg{width:108px;height:108px;border-radius:16px;display:block}
+.dish h3{font-size:18px;line-height:1.25}
+.dish p{font-size:14.5px;line-height:1.4;color:var(--soft);margin-top:3px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.price{font-weight:700;font-size:18px;white-space:nowrap}
+.add{background:var(--red);color:#fff}
+.qty{display:flex;align-items:center;background:var(--card);border-radius:12px}
+.qty button{width:44px;padding:0;font-size:22px}
+.qty b{min-width:22px;text-align:center}
+.off>svg{filter:grayscale(1);opacity:.45}.off h3,.off .price{opacity:.6}
+.end{padding:24px 20px 110px;color:var(--soft);font-size:14px}
+.bar{position:sticky;bottom:0;z-index:4;padding:10px 16px max(14px,env(safe-area-inset-bottom))}
+.bar button{width:100%;min-height:58px;border-radius:16px;background:var(--wine);color:#fff;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 22px #2b0a1255}
+dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,520px);max-width:none;max-height:90dvh;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0}
+dialog::backdrop{background:#2b0a12b0}
+.sheet{padding:20px}
+.sheet h2{font-size:30px}
+.sheet .line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line span:first-child{flex:1}
+label{display:block;font-weight:600;margin:16px 0 6px}
+textarea,input{font:16px/1.4 "Noto Sans",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:16px 0}
+.send{width:100%;background:var(--red);color:#fff;min-height:56px}
+.close{width:100%;margin-top:6px}
+#kitchen{background:var(--card);padding:22px 20px 60px;min-height:100dvh}
+#kitchen h2{font-size:32px}
+.seg{display:flex;gap:6px;margin:14px 0}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.call{background:var(--gold);color:#2b0a12;border-radius:16px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:600}
+.call span{flex:1}.call button{background:#2b0a12;color:#fff}
+.order{background:var(--bg);border-radius:16px;padding:16px;margin-bottom:12px}
+.order header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.order h3{font-size:22px}
+.order ul{list-style:none;padding:0;margin:10px 0;font-size:17px}
+.order li{padding:3px 0}.order li b{display:inline-block;min-width:34px;color:var(--redtext)}
+.order .note{background:var(--card);border-radius:10px;padding:8px 12px;margin-bottom:12px;overflow-wrap:anywhere}
+.order button{width:100%;background:var(--red);color:#fff}.order.s1 button{background:var(--wine)}.order.s2 button{background:#1c7a43}
+.edit{display:grid;grid-template-columns:minmax(0,1fr) 84px 108px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.edit button{padding:0 6px;font-size:14px;background:var(--bg)}
+.edit button[aria-pressed=true]{background:var(--red);color:#fff}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9;background:#2b0a12;color:#fff;border-radius:14px;padding:12px 18px;width:max-content;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(max-width:999px){body[data-view=guest] #kitchen,body[data-view=kitchen] #guest{display:none}}
+@media(min-width:1000px){.demo button{display:none}main{display:grid;grid-template-columns:minmax(0,1fr) 430px}#kitchen{position:sticky;top:0;height:100vh;overflow:auto}#guest{padding-inline:0}.hero{padding-inline:40px}.hero>svg{right:30px;width:380px;height:380px;top:-20px}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}section.cat{padding-inline:40px}.track{margin-inline:40px}.end{padding-inline:40px}dialog{margin:auto;border-radius:22px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head>
+<body data-view="guest">
+<div class="demo"><p id="demo"></p><button id="v-guest"></button><button id="v-kitchen"></button></div>
+<main>
+<div id="guest">
+  <header class="hero"><svg id="nar" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    <div class="langs"><button id="l-az" lang="az" aria-label="Azərbaycan dili">AZ</button><button id="l-ru" lang="ru" aria-label="Русский">RU</button><button id="l-en" lang="en" aria-label="English">EN</button></div>
+    <h1>Üç Nar</h1><p class="table" id="table"></p>
+    <div class="acts"><button id="call"></button><button id="bill"></button></div></header>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="track"></div><div id="menu"></div><p class="end" id="end"></p>
+  <div class="bar" id="bar" hidden><button id="open"></button></div>
+</div>
+<aside id="kitchen"></aside>
+</main>
+<dialog id="cart"><div class="sheet" id="sheet"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="dishes.js"></script>
+<script src="app.js"></script>
+</body></html>
